@@ -21,11 +21,12 @@ The lower Willamette is a designated migration corridor for threatened Chinook s
 ## Key findings
 
 - **The temperature criterion was exceeded every summer from 2010 to 2025**, averaging **78 days per year** (range 48–105).
-- **Exceedances are starting earlier.** In 2010–2012 the first exceedance came in mid-July. In most years since 2015 it has come in June (as early as June 6). The seasons with the most days over the criterion were 2025 (105), 2015 (104), and 2021 (95). This is a descriptive pattern over 16 years, not a tested trend.
+- **Exceedances have tended to start earlier.** In 2010–2012 the first exceedance came between July 12 and July 30. In most years since 2015 it has come in June (as early as June 6). The seasons with the most days over the criterion were 2025 (105), 2015 (104), and 2021 (95). This is a descriptive pattern over 16 years, not a tested trend.
 - **The hottest year was 2015**, with a peak 7DADM of 26.6 °C, 6.6 °C above the criterion.
 - **pH was rarely a problem.** It was outside 6.5–8.5 on only 8 days in 16 years (3 in 2015, 5 in 2016).
 - **Dissolved oxygen falls about 0.30 mg/L for every 1 °C of warming** (R² = 0.91, n = 5,764 days). This is an association, not causation, though it matches how oxygen solubility drops as water warms.
-- Data coverage was 99% or higher for every series.
+- **Dissolved oxygen was rarely low.** It fell below the 6.5 mg/L screening value on only 2 days, both in 2014.
+- Data coverage was about 99% or higher for every series.
 
 ![Exceedance days per year](fig2_exceedance_days.png)
 
@@ -52,7 +53,7 @@ install.packages(c("dataRetrieval", "dplyr", "tidyr", "ggplot2", "zoo"))
 source("analysis.R")
 ```
 
-Outputs: `raw_daily.csv`, `exceedance_summary.csv` and three figures.
+The script uses the saved `raw_daily.csv` if it is there and downloads the data from USGS if not. It saves `exceedance_summary.csv` and three figures.
 
 ## Data source
 

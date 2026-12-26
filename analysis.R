@@ -2,7 +2,6 @@
 # Data: USGS 14211720 (Morrison Bridge "Super Monitor"), daily statistics
 # Author: Khagendra Pariyar
 
-library(dataRetrieval)
 library(dplyr)
 library(tidyr)
 library(ggplot2)
@@ -15,15 +14,21 @@ years <- c("2010-01-01", "2025-12-31")
 # ---- 1. Pull daily data ---------------------------------------------------
 # Parameter codes: 00010 water temp (C), 00300 dissolved oxygen (mg/L), 00400 pH
 # Statistic codes: 00001 max, 00002 min, 00003 mean
-raw <- read_waterdata_daily(
-  monitoring_location_id = site,
-  parameter_code = c("00010", "00300", "00400"),
-  statistic_id   = c("00001", "00002", "00003"),
-  time           = years,
-  skipGeometry   = TRUE
-)
+# Uses the saved copy if there is one, so results stay the same
+if (!file.exists("raw_daily.csv")) {
+  library(dataRetrieval)
+  raw <- read_waterdata_daily(
+    monitoring_location_id = site,
+    parameter_code = c("00010", "00300", "00400"),
+    statistic_id   = c("00001", "00002", "00003"),
+    time           = years,
+    skipGeometry   = TRUE
+  )
+  write.csv(raw, "raw_daily.csv", row.names = FALSE)
+}
 
-write.csv(raw, "raw_daily.csv", row.names = FALSE)
+raw <- read.csv("raw_daily.csv",
+                colClasses = c(parameter_code = "character", statistic_id = "character"))
 
 wq <- raw %>%
   mutate(
